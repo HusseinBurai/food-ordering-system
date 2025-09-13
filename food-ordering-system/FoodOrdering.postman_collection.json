@@ -1,0 +1,41 @@
+{
+  "info": {
+    "name": "Food Ordering System",
+    "_postman_id": "f2a9b0f0-0000-0000-0000-000000000003",
+    "description": "Ordering -> Payment demo",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Create Order",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "order-123-xyz"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"customerId\": 1, \"items\": [{\"menuItemId\": 1, \"qty\": 2}], \"amount\": 15.5}"
+        },
+        "url": {
+          "raw": "http://localhost:8082/orders",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8082",
+          "path": [
+            "orders"
+          ]
+        }
+      }
+    }
+  ]
+}
